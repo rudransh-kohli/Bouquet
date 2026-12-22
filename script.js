@@ -7,6 +7,8 @@
   const toggleModeBtn = document.getElementById("toggleMode");
   const speedSlider = document.getElementById("speedSlider");
 
+  if (!canvas) return;
+
   // Single readability knob for the 3D bouquet phrases (lower = airier, higher = larger)
   const TEXT_WORLD_HEIGHT = 4.6;
   const GOLDEN_ANGLE = 2.399963229728653;
@@ -1387,7 +1389,7 @@
   }
 
   const GLYPHS = {
-    "28-DEC": { w: 0.36, strokes: [] },
+    " ": { w: 0.36, strokes: [] },
     "I": {
       w: 0.44,
       strokes: [
