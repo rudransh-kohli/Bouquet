@@ -1,33 +1,378 @@
-/* Small literal quote overlay */
-    .path-quote {
-      position: fixed;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(460px, calc(100vw - 36px));
-      z-index: 16;
-      margin: 0;
-      text-align: center;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(11px, 1.35vw, 13.5px);
-      font-weight: 400;
-      line-height: 1.55;
-      letter-spacing: 0.03em;
-      color: rgba(255, 240, 247, 0.84);
-      text-shadow:
-        0 2px 12px rgba(0, 0, 0, 0.9),
-        0 0 16px rgba(255, 130, 185, 0.25);
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      /* Uncomment the line below if you want all lowercase letters: */
-      /* text-transform: lowercase; */
-    }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-    @media (max-width: 920px) {
-      .path-quote {
-        top: 16px;
-        font-size: 11.5px;
-        line-height: 1.48;
-      }
-    }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: #fff4f9;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =============================================
+   Full-Screen 3D Bouquet Canvas
+============================================= */
+#scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* =============================================
+   Small Literal Quote Overlay
+============================================= */
+.path-quote {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 36px));
+  z-index: 16;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(11px, 1.35vw, 13.5px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: rgba(255, 240, 247, 0.84);
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 130, 185, 0.25);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Uncomment the line below if you want all lowercase letters: */
+  /* text-transform: lowercase; */
+}
+
+/* =============================================
+   Bottom Frosted HUD Controls
+============================================= */
+.hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100vw - 296px);
+  z-index: 20;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(14, 10, 18, 0.72);
+  border: 1px solid rgba(255, 190, 220, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: rgba(255, 220, 236, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-meta .dot {
+  opacity: 0.55;
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud button {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 185, 220, 0.28);
+  background: rgba(255, 110, 170, 0.14);
+  color: #fff4f9;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.hud button:hover {
+  background: rgba(255, 110, 170, 0.3);
+}
+
+.hud button:active {
+  transform: scale(0.97);
+}
+
+.speed-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 4px;
+  font-size: 11px;
+  color: rgba(255, 224, 238, 0.8);
+}
+
+.speed-wrap input[type="range"] {
+  width: 78px;
+  height: 4px;
+  accent-color: #ff69b0;
+  cursor: pointer;
+}
+
+/* =============================================
+   Floating Music Pop-up
+============================================= */
+.music-widget {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+}
+
+.music-card {
+  width: 248px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(14, 10, 18, 0.72);
+  border: 1px solid rgba(255, 190, 220, 0.26);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff4f9;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.music-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-disc {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #ffd1e8 0 18%, #ff5a9e 19% 28%, #261420 29% 58%, #4d1b35 59% 63%, #190e16 64% 100%);
+  border: 1px solid rgba(255, 180, 215, 0.35);
+  animation: musicSpin 4.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.music-widget.is-playing .music-disc {
+  animation-play-state: running;
+}
+
+.music-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff4f9;
+}
+
+.music-sub {
+  font-size: 11px;
+  color: rgba(255, 220, 236, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-min-btn {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 185, 220, 0.22);
+  background: rgba(255, 110, 170, 0.12);
+  color: #ffdce9;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease;
+}
+
+.music-min-btn:hover {
+  background: rgba(255, 110, 170, 0.28);
+}
+
+.music-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: rgba(255, 228, 240, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-seek {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  accent-color: #ff69b0;
+  cursor: pointer;
+}
+
+.music-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.music-play-btn {
+  flex: 1;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 195, 224, 0.45);
+  background: rgba(255, 86, 152, 0.34);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.music-play-btn:hover {
+  background: rgba(255, 86, 152, 0.52);
+}
+
+.music-widget:not(.is-playing) .music-play-btn {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+.music-mute-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 185, 220, 0.26);
+  background: rgba(255, 110, 170, 0.14);
+  color: #fff4f9;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease;
+}
+
+.music-mute-btn:hover {
+  background: rgba(255, 110, 170, 0.3);
+}
+
+.music-widget.is-playing .icon-play,
+.music-widget:not(.is-playing) .icon-pause,
+.music-widget.is-playing .label-play,
+.music-widget:not(.is-playing) .label-pause,
+.music-widget.is-muted .icon-vol,
+.music-widget:not(.is-muted) .icon-muted {
+  display: none;
+}
+
+.music-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 190, 220, 0.36);
+  background: rgba(14, 10, 18, 0.74);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ff94c8;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.music-widget.is-playing .music-pill svg {
+  animation: musicSpin 4.5s linear infinite;
+}
+
+.music-widget.collapsed .music-card {
+  display: none;
+}
+
+.music-widget:not(.collapsed) .music-pill {
+  display: none;
+}
+
+@keyframes musicSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 105, 176, 0.42); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 105, 176, 0); }
+}
+
+/* =============================================
+   Tablets & Phones
+============================================= */
+@media (max-width: 920px) {
+  .path-quote {
+    top: 16px;
+    font-size: 11.5px;
+    line-height: 1.48;
+  }
+
+  .hud {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .hud button {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .speed-wrap input[type="range"] {
+    width: 64px;
+  }
+
+  .music-widget {
+    right: 12px;
+    bottom: 122px;
+  }
+
+  .music-card {
+    width: 224px;
+    padding: 9px 10px;
+  }
+}
