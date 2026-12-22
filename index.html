@@ -1,1 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Prisha · 28-DEC</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
 
+  <div class="hud" id="hud">
+    <div class="hud-meta">
+      <span id="phaseLabel">Initializing…</span>
+      <span class="dot">·</span>
+      <span id="statusText">Loading bouquet…</span>
+    </div>
+    <div class="hud-controls">
+      <button id="togglePlay" type="button">Pause</button>
+      <button id="replayBloom" type="button">Replay</button>
+      <button id="toggleMode" type="button">Auto Tour</button>
+      <label class="speed-wrap" for="speedSlider">
+        <span>Speed</span>
+        <input id="speedSlider" type="range" min="0.25" max="2.5" step="0.05" value="1">
+      </label>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
