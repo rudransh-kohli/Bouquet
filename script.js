@@ -737,7 +737,7 @@
   reassignLanguages();
 
   // =========================================================================
-  // SHADER 1: Background English-only "I LOVE U PRISHA" / " " sign
+  // SHADER 1: Background English-only "I LOVE U PRISHA" / "28-DEC" sign
   // =========================================================================
   const BG_VERT_SRC = `#version 300 es
   precision highp float;
@@ -1321,7 +1321,7 @@
   gl.bindBuffer(gl.ARRAY_BUFFER, bufQuad);
   gl.bufferData(gl.ARRAY_BUFFER, quadCorners, gl.STATIC_DRAW);
 
-  // VAO for background English-only text ("I LOVE U PRISHA" + " ")
+  // VAO for background English-only text ("I LOVE U PRISHA" + "28-DEC")
   const vaoBg = gl.createVertexArray();
   const bufBg = gl.createBuffer();
   let bgInstanceCount = 0;
@@ -1375,7 +1375,7 @@
   gl.bindVertexArray(null);
 
   // =========================================================================
-  // Vector glyph paths for "I LOVE U PRISHA" and " " (y=0 bottom, y=1 top)
+  // Vector glyph paths for "I LOVE U PRISHA" and "28-DEC" (y=0 bottom, y=1 top)
   // =========================================================================
   function arcPts(cx, cy, rx, ry, a0, a1, segs) {
     const out = [];
@@ -1387,7 +1387,7 @@
   }
 
   const GLYPHS = {
-    " ": { w: 0.36, strokes: [] },
+    "28-DEC": { w: 0.36, strokes: [] },
     "I": {
       w: 0.44,
       strokes: [
@@ -1576,7 +1576,7 @@
     const out = [];
 
     const mainText = "I LOVE U PRISHA";
-    const subText = " ";
+    const subText = "28-DEC";
     const mainGap = 0.13;
     const subGap = 0.16;
 
@@ -1622,7 +1622,7 @@
       penX += (g.w + mainGap) * mainH;
     }
 
-    // Render smaller " " underneath — crisp single strand in pink & white
+    // Render smaller "28-DEC" underneath — crisp single strand in pink & white
     const subUnits = measureTextUnits(subText, subGap);
     const subWidthPx = subUnits * subH;
     const subPhraseH = Math.max(4.4, Math.min(7.4, subH * 0.125));
@@ -1793,7 +1793,7 @@
   window.addEventListener("resize", resize);
   resize();
 
-  // Closer hero framing (dist 1240, ty 48) giving full, bold FOV on all 10 flowers below " "
+  // Closer hero framing (dist 1240, ty 48) giving full, bold FOV on all 10 flowers below "28-DEC"
   const TOUR_STOPS = [
     { label: "Full 10-Flower Bouquet", dist: 1240, yaw: 0.14, pitch: 0.22, tx: 0, ty: 48, tz: 0 },
     { label: "Hero Pink Rose Heart", dist: 215, yaw: 0.22, pitch: 0.80, tx: 22, ty: 132, tz: 64 },
@@ -2045,7 +2045,7 @@
 
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    // Pass 1: Background English-only "I LOVE U PRISHA" / " "
+    // Pass 1: Background English-only "I LOVE U PRISHA" / "28-DEC"
     if (bgInstanceCount > 0 && atlasReady) {
       gl.useProgram(bgProg);
       gl.bindVertexArray(vaoBg);
